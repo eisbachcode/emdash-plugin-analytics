@@ -45,15 +45,33 @@ function page(locale: string | undefined) {
 }
 
 describe("which catalogue a locale reads", () => {
-	it("reads German for every German admin locale and English for the rest", () => {
+	it("matches German and French locales and defaults to English", () => {
 		expect(["de", "de-DE", "de-AT", "de_CH"].map(langOf)).toEqual(["de", "de", "de", "de"]);
-		expect(["en", "en-GB", "ar", "fr", undefined].map(langOf)).toEqual(["en", "en", "en", "en", "en"]);
+		expect(["fr", "fr-FR", "fr_CA", "FR-be"].map(langOf)).toEqual(["fr", "fr", "fr", "fr"]);
+		expect(["en", "en-GB", "ar", "it", undefined].map(langOf)).toEqual(["en", "en", "en", "en", "en"]);
 	});
 
 	it("picks the singular and plural forms per language", () => {
 		expect(t("de", "rangeDays", { count: 1 })).toBe("1 Tag");
 		expect(t("de", "rangeDays", { count: 7 })).toBe("7 Tage");
+		expect(t("fr", "rangeDays", { count: 1 })).toBe("1 jour");
+		expect(t("fr", "rangeDays", { count: 7 })).toBe("7 jours");
 		expect(t("en", "rangeDays", { count: 1 })).toBe("1 day");
+	});
+});
+
+describe("the widget and the page in French", () => {
+	it("uses French labels and formatting for regional locales", () => {
+		const fr = widget("fr-CA");
+		expect(fr).toContain("Visites sur les 7 derniers jours");
+		expect(fr).toContain("8\u202f638");
+		expect(fr).toContain("Actualiser");
+
+		const overview = page("fr");
+		expect(overview).toContain("Contenus les plus consultés");
+		expect(overview).toContain("Allemagne");
+		expect(overview).toContain("18 sept. 2026");
+		expect(overview).toContain("Ouvrir dans Cloudflare");
 	});
 });
 
@@ -85,6 +103,7 @@ describe("the widget and the page in German", () => {
 			lastErrorAt: NOW.toISOString(),
 		};
 		expect(widget("de", state)).toContain("Cloudflare hat das Token abgelehnt (403)");
+		expect(widget("fr", state)).toContain("Cloudflare a refusé le jeton (403)");
 		expect(widget("en", state)).toContain("Cloudflare rejected the token (403)");
 	});
 

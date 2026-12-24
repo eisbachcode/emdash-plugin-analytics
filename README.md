@@ -368,8 +368,8 @@ something this plugin can fix.
 ## Languages
 
 The widget, both pages, the editor panel, toasts and error messages come in
-English and German, following the administrator's admin language. Any other admin
-language gets English. Number, date and country names follow the same
+English, French and German, following the administrator’s language setting.
+Other languages fall back to English. Number, date and country names follow the same
 language, so a German admin reads "1.234", "18.09.2026" and "Deutschland".
 
 One limit comes from EmDash, not from this plugin: **labels declared in

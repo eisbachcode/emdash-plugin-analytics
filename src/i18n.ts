@@ -6,8 +6,7 @@
  * the source and the fallback for every locale without a catalogue here.
  * Manifest strings (page label, widget title, settings form) stay static.
  *
- * `de` is typed against the English keys, so a missing German entry fails
- * the build rather than showing an English sentence in a German admin.
+ * Each translation is checked against the English keys at build time.
  */
 
 type Plural = { one: string; other: string };
@@ -427,7 +426,228 @@ const de: Record<MessageKey, Message> = {
 	cfNoRetention: "Cloudflare hat für diesen Datensatz keine Aufbewahrungseinstellungen zurückgegeben",
 };
 
-const catalogues = { en, de } as const;
+const fr: Record<MessageKey, Message> = {
+	noAnalyticsYet: "Aucune statistique pour le moment",
+	visitsLastDays: "Visites sur les {days} derniers jours",
+	pageviewsLastDays: "Pages vues sur les {days} derniers jours",
+	pageviews: "Pages vues",
+	visits: "Visites",
+	colPage: "Page",
+	colPath: "Chemin",
+	colViews: "Vues",
+	colVisits: "Visites",
+	colEntry: "Contenu",
+	colCollection: "Collection",
+	colSource: "Source",
+	colCountry: "Pays",
+	colDevice: "Appareil",
+	editEntry: "Modifier",
+	openPage: "Ouvrir",
+	openSettings: "Ouvrir les paramètres",
+	noPagesYet: "Aucune page enregistrée pour le moment.",
+	nothingRecorded: "Aucune donnée enregistrée pour le moment.",
+	refresh: "Actualiser",
+	openAnalytics: "Voir les statistiques",
+	openInCloudflare: "Ouvrir dans Cloudflare",
+	rangeDays: { one: "{count} jour", other: "{count} jours" },
+	topEntries: "Contenus les plus consultés",
+	referrers: "Sites référents",
+	countries: "Pays",
+	devices: "Appareils",
+	deviceDesktop: "Ordinateur",
+	deviceMobile: "Mobile",
+	deviceTablet: "Tablette",
+	entriesEmpty:
+		"Les statistiques par contenu apparaîtront dès que la synchronisation aura associé les pages aux contenus.",
+	gettingAttention:
+		"« {title} » se démarque avec {views} vues sur les 7 derniers jours ({change} par rapport aux 7 jours précédents).",
+	snapshotSince: "Sites référents, pays et appareils depuis le {date}, d’après la dernière synchronisation.",
+	historyStarts: "Début de l’historique le {date}",
+	coverageRange: "Statistiques par contenu sur les {days} derniers jours.",
+	coveragePartial:
+		"Statistiques par contenu depuis le {date}. Les données antérieures de cette période n’ont pas été récupérées.",
+	coverageMatched:
+		"Statistiques par contenu depuis le {date}. Pour chaque contenu, le décompte commence le jour où l’extension l’a associé à sa page.",
+	coverageLive:
+		"Statistiques par contenu depuis le {date}, première date pour laquelle le fournisseur comptabilise chaque vue.",
+	breakdownsSince:
+		"Sites référents, pays et appareils depuis le {date}, première date pour laquelle le fournisseur comptabilise chaque vue.",
+	perEntry: "Par contenu",
+	overview: "Vue d’ensemble",
+
+	allCollections: "Toutes les collections",
+	modeEntries: "Par langue",
+	modeCombined: "Langues regroupées",
+	firstPage: "Première page",
+	rebuildIndex: "Reconstruire l’index",
+	rebuildRequested:
+		"La reconstruction de l’index se fera par petits groupes de contenus lors des prochaines synchronisations.",
+	col7Days: "7 jours",
+	col30Days: "30 jours",
+	colChange7: "Évolution sur 7 jours",
+	changeFromNone: "à partir de 0",
+	colLanguage: "Langue",
+	colAllLanguages: "Toutes langues confondues sur 30 jours",
+	colByLanguage: "Par langue sur {days} jours",
+	colPublished: "Publication",
+	sortMostViewed: "Du contenu le plus consulté au moins consulté sur les {days} derniers jours.",
+	sortLeastViewed: "Du contenu le moins consulté au plus consulté sur les {days} derniers jours.",
+	showingRows: "Contenus de {from} à {to}.",
+	historyThirty: "Les statistiques sur 30 jours commencent le {date}, au début de l’historique disponible.",
+	historyChange:
+		"L’évolution sur 7 jours compare les deux dernières semaines. Elle s’affichera à partir du {date}, une fois les 14 jours de données disponibles.",
+	combinedPartial:
+		"Seuls les {count} premiers contenus de ce classement sont pris en compte pour regrouper les langues.",
+	indexingAt:
+		"Indexation en cours, collection {at} sur {total}. Les contenus apparaissent au fil de l’indexation.",
+	rebuildingAt: "Reconstruction de l’index en cours, collection {at} sur {total}.",
+	noEntriesYet: "Aucun contenu pour le moment",
+	noEntriesIndexing: "L’index est en cours de création. Les contenus apparaissent au fil de l’indexation.",
+	noEntriesNoUrls:
+		"Aucun contenu publié ne dispose d’une URL publique. Vérifiez l’URL du site dans EmDash et le modèle d’URL de chaque collection dans « Types de contenu ». Cliquez ensuite sur « Reconstruire l’index » dans la vue « Par contenu ».",
+	noEntriesHere: "Aucun contenu publié ici.",
+	panelNoPage: "Ce contenu n’a pas encore de page",
+	panelNoPageDetail:
+		"Les vues apparaîtront après la publication du contenu à une URL publique et la synchronisation suivante.",
+	panelNotPublished: "Ce contenu n’est plus publié. Les statistiques couvrent sa période de publication.",
+	panelCountedAt: "Vues comptabilisées sur {path}",
+	panelAllLanguages: "{count} sur 30 jours, toutes langues confondues",
+
+	checkSetup: "Vérifier la configuration",
+	checkAgain: "Vérifier à nouveau",
+	backToAnalytics: "Retour aux statistiques",
+	setupTitle: "Vérification de la configuration",
+	setupAllGood: "Tous les éléments nécessaires au calcul des statistiques sont en place.",
+	setupProblems: {
+		one: "{count} problème empêche ou fausse le calcul des statistiques.",
+		other: "{count} problèmes empêchent ou faussent le calcul des statistiques.",
+	},
+	colCheck: "Vérification",
+	colStatus: "État",
+	colDetails: "Détails",
+	statusOk: "OK",
+	statusProblem: "Problème",
+	statusWaiting: "En attente",
+	statusSkipped: "Non vérifié",
+	checkSource: "Source des données",
+	checkCredentials: "Jeton API et compte",
+	checkAccess: "Accès à Cloudflare",
+	checkSiteTag: "Identifiant du site",
+	checkHosts: "Noms d’hôte",
+	checkSiteUrl: "URL du site",
+	checkIndex: "Index des contenus",
+	checkScheduler: "Synchronisation planifiée",
+	checkLastSync: "Dernière synchronisation",
+	sourceCloudflare: "Cloudflare Web Analytics.",
+	sourceDemo: "Les données de démonstration sont fictives. Aucun contrôle n’est effectué auprès de Cloudflare.",
+	credentialsSaved: "Enregistrés.",
+	encryptionKeyHint:
+		"Si une erreur de chiffrement empêche l’enregistrement du jeton, le site a besoin de la clé EMDASH_ENCRYPTION_KEY. Générez-la avec npx emdash secrets generate et enregistrez-la comme secret. Sur Cloudflare, utilisez wrangler secret put EMDASH_ENCRYPTION_KEY.",
+	needsCredentials: "Le jeton API et l’identifiant du compte sont nécessaires.",
+	accessOk: "Le jeton permet de consulter les statistiques Web Analytics de ce compte.",
+	needsAccess: "Un accès fonctionnel à Cloudflare est nécessaire.",
+	siteTagMissing:
+		"Aucun identifiant de site défini. Copiez l’un des identifiants ci-dessous dans le champ « Web Analytics site tag » des paramètres de l’extension.",
+	siteTagFound: {
+		one: "{tag} : {count} page vue sur les {days} derniers jours.",
+		other: "{tag} : {count} pages vues sur les {days} derniers jours.",
+	},
+	siteTagNotFound:
+		"Aucune visite enregistrée pour cet identifiant de site sur les {days} derniers jours. Les sites ayant reçu des visites figurent ci-dessous. Le jeton du script de mesure diffère de l’identifiant du site.",
+	accountNoTraffic:
+		"Web Analytics n’a enregistré aucune visite sur ce compte au cours des {days} derniers jours. Vérifiez que le script de mesure est présent sur le site.",
+	needsSiteTag: "Un identifiant de site ayant enregistré des visites est nécessaire.",
+	hostsEvery: "Aucun filtre sur les noms d’hôte. Tous les hôtes associés à cet identifiant sont inclus ({hosts}).",
+	hostsCounted: "Hôtes inclus : {hosts}.",
+	hostsPartly: "Hôtes inclus : {counted}. Hôtes exclus : {excluded}.",
+	hostsNone:
+		"Cloudflare associe cet identifiant de site à {reported}, mais l’extension ne comptabilise que {counted}. Modifiez le champ « Hostnames to count » dans les paramètres de l’extension.",
+	siteUrlMissing:
+		"L’URL du site manque dans EmDash. Les contenus n’ont donc pas d’adresse publique à laquelle associer les vues. L’assistant de configuration enregistre cette URL dans l’option emdash:site_url lorsqu’il s’exécute sur le domaine de production. Si le serveur était déjà en marche, redémarrez-le.",
+	needsSiteUrl: "L’URL du site est nécessaire.",
+	indexMatched: { one: "{count} contenu associé à sa page.", other: "{count} contenus associés à leurs pages." },
+	schedulerNotScheduled: "La synchronisation sera planifiée à la prochaine ouverture du tableau de bord.",
+	schedulerWaiting:
+		"Intervalle de synchronisation prévu : {interval}. Si elle ne démarre pas au bout de {interval}, le site n’exécute aucune tâche planifiée.",
+	schedulerOk: "Dernière exécution {age}. Intervalle prévu : {interval}.",
+	schedulerStale:
+		"Dernière exécution {age} pour un intervalle prévu de {interval}. Le planificateur du site a pris du retard.",
+	schedulerNeverRan:
+		"La synchronisation a été programmée {age} avec un intervalle de {interval}. Elle n’a jamais démarré. Le planificateur du site ne fonctionne pas.",
+	schedulerRefreshStuck: "La synchronisation demandée {age} n’a pas démarré. Le planificateur du site ne fonctionne pas.",
+	schedulerHowTo:
+		"Sur Cloudflare Workers, EmDash utilise un déclencheur Cron et la fonction scheduled de src/worker.ts pour les tâches planifiées. La commande npx emdash doctor vérifie leur configuration.",
+	minutes: { one: "{count} minute", other: "{count} minutes" },
+	hours: { one: "{count} heure", other: "{count} heures" },
+	sitesTitle: "Sites de ce compte",
+	colSiteTag: "Identifiant du site",
+	colHostnames: "Noms d’hôte",
+	sitesNote:
+		"Sites ayant enregistré des vues sur les {days} derniers jours. Dans le tableau de bord Cloudflare, l’identifiant du site figure aussi à la fin du lien « Manage site ».",
+
+	demoData: "Données de démonstration, trafic simulé",
+	synced: "Synchronisation effectuée {age}",
+	notSynced: "Aucune synchronisation pour le moment",
+	liveRead: "Données récupérées en direct {age}",
+	liveNoSync:
+		"la synchronisation planifiée n’a pas encore eu lieu. Elle est nécessaire pour l’historique et les statistiques par contenu",
+	liveNoViews:
+		"Le fournisseur n’a enregistré aucune vue sur les {days} derniers jours. Vérifiez que le script de mesure est présent sur le site.",
+	estimatedCloudflare: "estimation à partir d’un échantillon de données Cloudflare sur cette période",
+	estimatedSampled: "estimation par échantillonnage",
+	todayCounting: "décompte du jour en cours",
+	nothingMatched:
+		"aucune page n’est encore associée à un contenu. Cliquez sur « Vérifier la configuration » dans Analytics pour en connaître la raison",
+	lastAttemptFailed: "Échec de la dernière tentative : {error}",
+	lastAttemptFailedAge: "Échec de la dernière tentative {age} : {error}",
+	firstSyncPending:
+		"La première synchronisation est planifiée. Les statistiques apparaîtront dès qu’elle sera terminée.",
+	syncedNoViews:
+		"Synchronisation effectuée {age}. Cloudflare n’a enregistré aucune vue pour cet identifiant de site. Vérifiez que le script de mesure est présent sur le site.",
+	recently: "récemment",
+
+	noEarlierPeriod: "aucune période précédente disponible pour la comparaison",
+	noneEitherPeriod: "zéro sur les deux périodes",
+	upFromNone: "en hausse par rapport à zéro",
+	vsPrevious: "{change} par rapport à la période précédente",
+
+	syncRequested:
+		"Synchronisation demandée. Les statistiques seront mises à jour lors de la prochaine exécution planifiée.",
+	pageRefreshed: "Statistiques mises à jour.",
+	pageRefreshFailed: "Le fournisseur n’a pas répondu. Les statistiques enregistrées sont affichées.",
+	syncUnschedulable: "Ce site n’exécute aucune tâche planifiée. Impossible de demander une synchronisation.",
+
+	notConfigured: "Analytics n’est pas encore configuré. Ajoutez {parts} dans les paramètres de l’extension.",
+	partApiToken: "un jeton API doté de l’autorisation Account → Account Analytics → Read",
+	partAccountId: "l’identifiant du compte Cloudflare",
+	noNetwork: "Analytics ne peut pas accéder au réseau. L’autorisation network:request n’a pas été accordée.",
+	noSiteTagSites: "Aucun identifiant de site défini. Sites de ce compte ayant reçu des visites : {sites}.",
+	noSiteTagNoTraffic:
+		"Aucun identifiant de site défini. Web Analytics n’a enregistré aucune visite sur ce compte au cours des 30 derniers jours. Vérifiez que le script de mesure est présent sur le site.",
+	noSiteTagYet:
+		"Aucun identifiant de site défini. Dans Analytics, cliquez sur « Vérifier la configuration » pour afficher les sites de ce compte.",
+	indexingFailed: "Échec de l’indexation des contenus : {detail}",
+	summingFailed: "Impossible de calculer le total des vues sur 30 jours : {detail}",
+	storageUnavailable: "Les collections de stockage sont indisponibles.",
+	cfNoAccount:
+		"Cloudflare n’a renvoyé aucun compte. Vérifiez l’identifiant du compte et l’autorisation Account → Account Analytics → Read du jeton.",
+	cfForbidden:
+		"Cloudflare a refusé le jeton (403). L’autorisation Account → Account Analytics → Read est nécessaire.",
+	cfRateLimited:
+		"Cloudflare a limité le débit des requêtes (429). La limite annoncée est de 300 requêtes GraphQL par tranche de cinq minutes.",
+	cfHttp: "Cloudflare a renvoyé le code HTTP {status}",
+	cfZoneToken:
+		"Cloudflare a refusé l’accès au compte (not authorized for that account). Le jeton dispose probablement de l’autorisation Zone Analytics Read. Ces données relèvent du compte et nécessitent l’autorisation Account → Account Analytics → Read.",
+	cfUnreachable: "Impossible de joindre Cloudflare : {detail}",
+	cfNotJson: "La réponse de Cloudflare n’est pas au format JSON",
+	cfTruncated:
+		"Cloudflare a tronqué les résultats par chemin. Réduisez le nombre de chemins traités par synchronisation.",
+	cfTooManyGroups:
+		"La requête produit trop de groupes. Le calcul sur {paths} chemins et {days} jours dépasse la limite de {max} groupes par page imposée par Cloudflare. Réduisez le nombre de chemins traités par synchronisation.",
+	cfNoRetention: "Cloudflare n’a renvoyé aucun paramètre de conservation pour ces données",
+};
+
+const catalogues = { en, de, fr } as const;
 
 export type Lang = keyof typeof catalogues;
 export type Params = Record<string, string | number>;
@@ -438,9 +658,10 @@ export interface Problem {
 	params?: Params;
 }
 
-/** The catalogue for an admin locale: `de`, `de-AT` and `de-CH` read German. */
+/** Match the primary language subtag, including locales such as de-AT and fr_CA. */
 export function langOf(locale: string | undefined): Lang {
-	return locale?.toLowerCase().split(/[-_]/)[0] === "de" ? "de" : "en";
+	const language = locale?.toLowerCase().split(/[-_]/)[0];
+	return language === "de" || language === "fr" ? language : "en";
 }
 
 export function t(lang: Lang, key: MessageKey, params: Params = {}): string {
